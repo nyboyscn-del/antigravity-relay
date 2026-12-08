@@ -1,0 +1,19 @@
+# Python / venv
+venv/
+venv2/
+__pycache__/
+
+# Logs & runtime output
+logs/
+*.log
+smoke_results.txt
+full_test_results.txt
+
+# Backup dirs created by the write tools
+.gemini-hands-backups/
+
+# Owner-only prep notes (not for the public repo)
+GITHUB_PREP.md
+
+# Owner-only deployment config (real tunnel UUIDs/hostnames, machine paths)
+deploy/

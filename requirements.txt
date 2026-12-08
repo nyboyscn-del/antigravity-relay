@@ -1,0 +1,5 @@
+# Gemini Hands — pinned to mcp 2.x (MCPServer). mcp 2.x renamed FastMCP ->
+# MCPServer and moved host/port/path from the constructor to
+# run(transport="streamable-http", ...). Rebuild the venv with:
+#   venv2/bin/pip install -r requirements.txt
+mcp>=2,<3
