@@ -29,8 +29,21 @@ only the driver is gone. Relay swaps the driver, not the project:
   a coding task, not just chat about it.
 - **Hand-back is a non-event.** Because nothing left your machine, switching
   back to Antigravity is just… opening the project again.
+- **No extra bill.** Relay runs on the subscriptions you already pay for —
+  your Antigravity plan and your Gemini plan. No API keys, no per-token
+  pay-as-you-go meter running while you wait out a quota reset.
 - **Deliberately small.** One file of server code, a whitelist, sensitive-file
   blocking, and a JSONL audit log. Defaults to "deny".
+
+## When Antigravity quota runs out, your options
+
+| | Wait it out | Copy-paste into a web chat | Gemini API key (pay-as-you-go) | **Antigravity Relay** |
+| :- | :- | :- | :- | :- |
+| Project keeps moving | ❌ Stalled until reset | ⚠️ Only what you paste | ✅ | ✅ |
+| Works on the real local files | — | ❌ Manual snippets | ✅ | ✅ Same files Antigravity was editing |
+| Extra cost | $0 | $0 | Per-token API bill | **$0 — uses plans you already have** |
+| Hand back to Antigravity | — | ⚠️ Re-merge by hand | ⚠️ Reopen & reconcile | ✅ Just reopen the project |
+| Setup | — | None | API key + billing | One local server + a tunnel URL |
 
 ## How it works
 
