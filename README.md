@@ -1,29 +1,36 @@
-# Gemini Hands
+# Antigravity Relay
 
-**Gemini Hands** is a small [MCP](https://modelcontextprotocol.io) server that
-lets Gemini web (Chat and Task custom apps) read, search, edit, and run
-commands inside a *local* project on your own machine — over an HTTPS tunnel.
+**Your Antigravity project doesn't have to stop when Antigravity's quota runs
+out.** Antigravity Relay exposes your *local* Antigravity project through a
+small [MCP](https://modelcontextprotocol.io) server, so **Gemini web (Chat /
+Task) can take over the same project files** — read, search, edit, run
+commands — and keep the work moving on Gemini's separate quota pool. When
+your Antigravity quota refills, reopen the same project in Antigravity and
+continue. Nothing moved, nothing to migrate.
 
-> **中文简介**：Gemini Hands 是一个本地 MCP 服务器，让 Gemini 网页版（Chat / Task
-> 自定义应用）通过 HTTPS 隧道读取、搜索、编辑你本机项目里的文件，并运行指定目录下的
-> 命令。核心价值：当 Gemini 的配额用尽时，你仍可以在本地项目上继续工作——因为这是
-> 一个独立的配额池（走你自己的本机、自己的隧道），不占用 Gemini 云端额度。安全上
-> 只放行你白名单的目录，屏蔽 `.env*`/密钥等敏感文件，写操作先备份，并有 JSONL 审计日志。
+> **中文简介**：Antigravity Relay 解决的是一个很具体的卡点——你在 Antigravity 里
+> 做着项目，它的额度先烧完了。Relay 把你本地的 Antigravity 项目通过一个小 MCP
+> 服务器（经 HTTPS 隧道）开放给 Gemini 网页版（Chat / Task），由 Gemini 接管同一
+> 份项目文件继续推进：读、搜、改、跑命令，走的是 Gemini 自己的独立额度池。
+> Antigravity 额度恢复后，打开同一个项目就能无缝接回去。安全上只放行白名单目录，
+> 屏蔽 `.env*`/密钥等敏感文件，写前自动备份，全程审计日志。
+> （实现说明：MCP 服务端组件内部代号 Gemini Hands。）
 
-## Why Gemini Hands?
+## Why Antigravity Relay?
 
-When your Gemini **quota runs out**, the web apps stop doing real work — but you
-often still want to keep going on a *local project*: inspect a tree, read a
-file, tweak a config, run a build step. Gemini Hands gives you that headroom.
+Antigravity's quota and Gemini web's quota are **separate pools**. When the
+Antigravity side is exhausted mid-task, the project on your disk is fine —
+only the driver is gone. Relay swaps the driver, not the project:
 
-- **Separate quota pool.** The heavy lifting (reading/editing your files) is
-  done by this server on **your machine**, not by Gemini's cloud. Gemini only
-  has to *reason* and call tools — a much cheaper path that keeps working when
-  the cloud quota is exhausted.
-- **Your files stay local.** The server never uploads your code; Gemini only
-  sees the tool results you allow it to fetch.
-- **Deliberately small.** One file of server code, five tools, a JSONL audit
-  log, and safety rails that default to "deny".
+- **Takeover, not migration.** Gemini works on the exact same local files
+  your Antigravity session was editing. No export, no copy, no sync drift.
+- **Full working surface.** Five tools — list, read, search, batch-edit
+  (with pre-edit backups), and run commands — enough to genuinely continue
+  a coding task, not just chat about it.
+- **Hand-back is a non-event.** Because nothing left your machine, switching
+  back to Antigravity is just… opening the project again.
+- **Deliberately small.** One file of server code, a whitelist, sensitive-file
+  blocking, and a JSONL audit log. Defaults to "deny".
 
 ## How it works
 
@@ -56,7 +63,7 @@ file, tweak a config, run a build step. Gemini Hands gives you that headroom.
 
 ```
 git clone <your-fork-or-repo-url>
-cd gemini-hands
+cd antigravity-relay
 py -m venv venv2
 venv2\Scripts\pip install -r requirements.txt
 venv2\Scripts\python scripts\run_server_win.ps1   # or run run_server_win.ps1 directly
@@ -70,7 +77,7 @@ environment variable, and starts the server on `127.0.0.1:8765/mcp`.
 
 ```
 git clone <your-fork-or-repo-url>
-cd gemini-hands
+cd antigravity-relay
 python3 -m venv venv2
 venv2/bin/pip install -r requirements.txt
 ./scripts/run_server.sh
@@ -216,7 +223,7 @@ See [CHANGELOG.md](CHANGELOG.md). Highlights:
 ## Layout
 
 ```
-gemini-hands/
+antigravity-relay/
 ├── README.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
